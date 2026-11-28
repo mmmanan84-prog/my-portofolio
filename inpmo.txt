@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Anan | Portfolio</title>
+<style>
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: #0d0a1f; font-family: system-ui, 'Segoe UI', Tahoma, Arial, sans-serif; }
+.pf-root { margin: 0 auto !important; max-width: 1040px; min-height: 100vh; }
+.pf-root {  position: relative; overflow: hidden; color: #f4f1ff; background: linear-gradient(160deg, #130d33 0%, #0d0a1f 45%, #0a1230 100%); margin: -24px; padding: 24px 20px 32px; border-radius: 0; }
+@media (min-width: 768px) { .pf-root { margin: -36px; padding: 36px 48px 48px; } }
+.pf-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; animation: pf-float 9s ease-in-out infinite; }
+.pf-orb1 { width: 260px; height: 260px; background: #7c3aed; top: -60px; inset-inline-end: -80px; }
+.pf-orb2 { width: 240px; height: 240px; background: #2563eb; top: 520px; inset-inline-start: -100px; animation-delay: -4s; }
+.pf-root > *:not(.pf-orb) { position: relative; }
+.pf-top { display: flex; justify-content: flex-end; }
+.pf-lang { min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(167,139,250,.5); background: rgba(124,58,237,.18); color: #f4f1ff; font: inherit; cursor: pointer; transition: box-shadow .3s, transform .2s; }
+.pf-lang:hover { box-shadow: 0 0 18px rgba(167,139,250,.7); transform: translateY(-1px); }
+.pf-hero { padding: 24px 0 8px; }
+.pf-hi { font-size: 22px; color: #b9b2dd; }
+.pf-name { margin: 4px 0 0; font-size: 56px; line-height: 1.1; font-weight: 600; background: linear-gradient(90deg, #fff, #c4b5fd 45%, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf-full { margin-top: 6px; font-size: 15px; color: #d8d2ff; }
+.pf-role { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 20px; background: rgba(96,165,250,.15); border: 1px solid rgba(96,165,250,.45); color: #bfdbfe; font-size: 14px; }
+.pf-intro { margin: 16px 0 0; font-size: 16px; line-height: 28px; color: #d8d2ff; max-width: 560px; }
+.pf-devices { position: relative; height: 230px; margin-top: 28px; max-width: 520px; }
+.pf-laptop { position: absolute; inset-inline-start: 0; top: 10px; width: 78%; height: 170px; border-radius: 12px; background: #1a1442; border: 1px solid rgba(167,139,250,.5); box-shadow: 0 0 40px rgba(124,58,237,.55); animation: pf-bob 6s ease-in-out infinite; }
+.pf-bar { display: flex; gap: 5px; padding: 8px 10px; direction: ltr; } .pf-bar i { width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; }
+.pf-screen { padding: 4px 14px; direction: ltr; position: relative; height: 120px; }
+.pf-l1, .pf-l2 { height: 9px; border-radius: 5px; background: #e9d5ff; width: 55%; margin-bottom: 7px; } .pf-l2 { width: 35%; background: #7c6bd6; }
+.pf-img { position: absolute; right: 14px; top: 4px; width: 36%; height: 56px; border-radius: 8px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+.pf-cards { position: absolute; left: 14px; right: 14px; bottom: 6px; display: flex; gap: 8px; } .pf-cards b { flex: 1; height: 30px; border-radius: 6px; background: rgba(139,92,246,.45); animation: pf-glow 3s ease-in-out infinite; } .pf-cards b:nth-child(2) { animation-delay: .6s; } .pf-cards b:nth-child(3) { animation-delay: 1.2s; }
+.pf-phone { position: absolute; inset-inline-end: 8%; bottom: 0; width: 22%; height: 190px; border-radius: 18px; background: #1a1442; border: 1px solid rgba(96,165,250,.6); box-shadow: 0 0 36px rgba(59,130,246,.55); padding: 14px 10px; box-sizing: border-box; animation: pf-bob 5s ease-in-out infinite reverse; }
+.pf-p1 { height: 8px; width: 60%; border-radius: 4px; background: #bfdbfe; margin-bottom: 10px; } .pf-p2 { height: 36px; border-radius: 8px; background: rgba(96,165,250,.4); margin-bottom: 8px; } .pf-p3 { height: 20px; border-radius: 8px; background: linear-gradient(90deg, #8b5cf6, #3b82f6); }
+.pf-code { position: absolute; inset-inline-end: 0; top: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; direction: ltr; font-weight: 600; color: #e9d5ff; border: 1px solid rgba(240,171,252,.6); background: rgba(192,38,211,.2); box-shadow: 0 0 24px rgba(192,38,211,.6); animation: pf-float 7s ease-in-out infinite; }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+.pf-chip { padding: 8px 16px; border-radius: 999px; font-size: 14px; background: rgba(124,58,237,.2); border: 1px solid rgba(167,139,250,.55); color: #ede9fe; animation: pf-glow 3.4s ease-in-out infinite; }
+.pf-sec { margin-top: 36px; } .pf-sec h2 { margin: 0 0 14px; font-size: 26px; font-weight: 500; color: #fff; }
+.pf-sec > p { margin: 0; line-height: 28px; color: #d8d2ff; max-width: 640px; }
+.pf-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 768px) { .pf-grid { grid-template-columns: repeat(3, 1fr); } .pf-grid4 { grid-template-columns: repeat(4, 1fr); } .pf-name { font-size: 80px; } }
+.pf-grid4 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .pf-grid4 { grid-template-columns: repeat(4, 1fr); } }
+.pf-card { position: relative; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(167,139,250,.28); transition: transform .3s, box-shadow .3s, border-color .3s; }
+.pf-card:hover { transform: translateY(-4px); border-color: rgba(196,181,253,.8); box-shadow: 0 8px 30px rgba(124,58,237,.45); }
+.pf-card h3 { margin: 6px 0 6px; font-size: 17px; font-weight: 600; color: #fff; } .pf-card p { margin: 0; font-size: 14px; line-height: 22px; color: #b9b2dd; }
+.pf-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #3b82f6); font-size: 13px; font-weight: 600; }
+.pf-tech h3 { margin: 0 0 4px; background: linear-gradient(90deg, #c4b5fd, #93c5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf-pulse { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #f0abfc; box-shadow: 0 0 0 0 rgba(240,171,252,.7); animation: pf-ping 2s infinite; }
+.pf-note { margin: 14px 0 0; font-size: 13px; color: #b9b2dd; }
+.pf-foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid rgba(167,139,250,.25); font-size: 13px; color: #b9b2dd; }
+.pf-rise { animation: pf-rise .8s ease both; } .pf-d1 { animation-delay: .15s; } .pf-d2 { animation-delay: .3s; } .pf-d3 { animation-delay: .45s; }
+@keyframes pf-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes pf-float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-24px) scale(1.08); } }
+@keyframes pf-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pf-glow { 0%,100% { box-shadow: 0 0 0 rgba(167,139,250,0); } 50% { box-shadow: 0 0 18px rgba(167,139,250,.65); } }
+@keyframes pf-ping { 70% { box-shadow: 0 0 0 10px rgba(240,171,252,0); } 100% { box-shadow: 0 0 0 0 rgba(240,171,252,0); } }
+@media (prefers-reduced-motion: reduce) { .pf-root *, .pf-orb { animation: none !important; } }
+
+.pf-lang { font-family: inherit; }
+h1,h2,h3,p { font-family: inherit; }
+.pf-mail { color: #c4b5fd; }
+.pf-track { margin-top: 10px; font-size: 14px; color: #c4b5fd; }
+
+.pf-contact { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 20px; text-decoration: none; color: #fff; background: linear-gradient(135deg, rgba(124,58,237,.45), rgba(37,99,235,.35)); border: 1px solid rgba(196,181,253,.55); box-shadow: 0 0 30px rgba(124,58,237,.35); transition: transform .3s, box-shadow .3s; max-width: 520px; }
+.pf-contact:hover { transform: translateY(-3px); box-shadow: 0 0 44px rgba(167,139,250,.75); }
+.pf-ico { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, #8b5cf6, #3b82f6); box-shadow: 0 0 20px rgba(139,92,246,.7); animation: pf-glow 3s ease-in-out infinite; }
+.pf-ico svg { width: 28px; height: 28px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pf-ctext { min-width: 0; } .pf-clabel { font-size: 13px; color: #d8d2ff; } .pf-cmail { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.pf-poll { padding: 22px; border-radius: 20px; max-width: 520px; background: rgba(255,255,255,.05); border: 1px dashed rgba(240,171,252,.55); }
+.pf-poll h3 { margin: 10px 0 6px; font-size: 18px; color: #fff; } .pf-poll p { margin: 0 0 14px; font-size: 14px; line-height: 22px; color: #b9b2dd; }
+.pf-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; color: #fbcfe8; background: rgba(192,38,211,.25); border: 1px solid rgba(240,171,252,.5); }
+.pf-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 22px; font: inherit; font-weight: 600; color: #fff; text-decoration: none; background: linear-gradient(135deg, #8b5cf6, #3b82f6); box-shadow: 0 0 20px rgba(139,92,246,.6); }
+.pf-btn[aria-disabled="true"] { opacity: .5; box-shadow: none; background: rgba(255,255,255,.12); }
+
+.pf-chat { max-width: 520px; border-radius: 20px; border: 1px solid rgba(167,139,250,.45); background: rgba(255,255,255,.05); box-shadow: 0 0 30px rgba(124,58,237,.25); overflow: hidden; }
+.pf-chat-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: linear-gradient(135deg, rgba(124,58,237,.45), rgba(37,99,235,.3)); font-weight: 600; }
+.pf-dot { width: 10px; height: 10px; border-radius: 50%; background: #86efac; box-shadow: 0 0 10px #86efac; }
+.pf-log { display: flex; flex-direction: column; gap: 10px; padding: 16px; max-height: 340px; overflow-y: auto; }
+.pf-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 22px; animation: pf-rise .4s ease both; }
+.pf-bot { align-self: flex-start; background: rgba(139,92,246,.22); border: 1px solid rgba(167,139,250,.35); }
+.pf-me { align-self: flex-end; background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+.pf-qchips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.pf-q { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(167,139,250,.55); background: rgba(124,58,237,.18); color: #ede9fe; font: inherit; font-size: 13px; cursor: pointer; }
+.pf-q:hover { box-shadow: 0 0 14px rgba(167,139,250,.7); }
+.pf-form { display: flex; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid rgba(167,139,250,.25); }
+.pf-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid rgba(167,139,250,.45); background: rgba(13,10,31,.7); color: #fff; font: inherit; font-size: 14px; }
+.pf-send { min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: linear-gradient(135deg, #8b5cf6, #3b82f6); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.pf-chat-note { margin: 0; padding: 0 16px 12px; font-size: 12px; color: #b9b2dd; }
+</style>
+</head>
+<body>
+<div class="pf-root" id="app"></div>
+<script>
+// All text lives here. Edit the words between the quotes, then save and refresh.
+const copy = {
+    en: {
+        title: 'Mohamed Abdelmonem Riyad Anan',
+        fact: 'Student developer from Egypt',
+        track: 'Engineering and computer science track, 2nd year Bakaloria',
+        intro: 'I study engineering and computer science, and I am building my skills in programming, AI automation and prompt engineering.',
+        aboutLabel: 'About me',
+        about: 'I am a student on the engineering and computer science track. I like building things with code and learning how AI can automate real work. I am also learning to present ideas clearly, because good work needs to be explained well.',
+        skillsLabel: 'What I study',
+        skills: [
+            { name: 'Programming', detail: 'Writing code and solving problems step by step.' },
+            { name: 'AI automation', detail: 'Using AI tools to automate repeated tasks.' },
+            { name: 'Prompt engineering', detail: 'Writing clear instructions to get good results from AI.' },
+        ],
+        techLabel: 'Languages I know',
+        tech: [
+            { label: 'HTML', value: 'Page structure' },
+            { label: 'CSS', value: 'Style and layout' },
+            { label: 'JavaScript', value: 'Interactive pages' },
+            { label: 'Python', value: 'Programming and automation' },
+        ],
+        softLabel: 'Soft skills',
+        softText: 'Presentation, explaining ideas simply, and learning fast.',
+        projectsLabel: 'Projects',
+        projects: [
+            { name: 'First project', detail: 'Coming soon. My projects will be shown here as I finish them.' },
+            { name: 'Learning journey', detail: 'I am learning HTML, CSS, JavaScript and Python step by step.' },
+        ],
+        chatLabel: 'Ask about me',
+        chatTitle: 'Mini assistant',
+        chatHello: 'Hi! Ask me about Mohamed: his track, skills, projects, channels or contact.',
+        chatPlaceholder: 'Type a question',
+        chatSend: 'Send',
+        chatNote: 'Simple FAQ bot. It only answers from what is on this page.',
+        pollLabel: 'Quick survey',
+        pollTitle: 'Who watches my content?',
+        pollText: 'One anonymous question about age range. No names, no passwords.',
+        pollSoon: 'Coming soon',
+        pollBtn: 'Take the survey',
+        contactLabel: 'Email me',
+        soonLabel: 'Coming soon',
+        soon: [
+            { name: 'Adventure channel', detail: 'A channel about outdoor adventures.' },
+            { name: 'Personal brand on YouTube', detail: 'Videos about my learning and projects.' },
+            { name: 'TikTok and Instagram', detail: 'Short clips that follow after YouTube.' },
+        ],
+        noteTitle: 'Not live yet',
+        note: 'Channels are not live yet. Links will be added here when they launch.',
+        closing: 'Portfolio updated Sat 28 Nov 2026.',
+        switchTo: 'العربية',
+    },
+    ar: {
+        title: 'محمد عبد المنعم رياض عنان',
+        fact: 'طالب مبرمج من مصر',
+        track: 'مسار هندسة وعلوم الحاسب، تانية بكالوريا',
+        intro: 'أدرس الهندسة وعلوم الحاسب، وبطوّر مهاراتي في البرمجة وأتمتة الذكاء الاصطناعي وهندسة الأوامر.',
+        aboutLabel: 'نبذة عني',
+        about: 'أنا طالب في مسار الهندسة وعلوم الحاسب. بحب أبني حاجات بالكود وأتعلم إزاي الذكاء الاصطناعي يقدر يأتمت شغل حقيقي. وبتعلم كمان أعرض أفكاري بوضوح، لأن الشغل الكويس لازم يتشرح كويس.',
+        skillsLabel: 'اللي بدرسه',
+        skills: [
+            { name: 'البرمجة', detail: 'كتابة الكود وحل المشكلات خطوة خطوة.' },
+            { name: 'أتمتة الذكاء الاصطناعي', detail: 'استخدام أدوات الذكاء الاصطناعي لأتمتة المهام المتكررة.' },
+            { name: 'هندسة الأوامر (Prompt Engineering)', detail: 'كتابة تعليمات واضحة للحصول على نتائج كويسة من الذكاء الاصطناعي.' },
+        ],
+        techLabel: 'اللغات اللي بعرفها',
+        tech: [
+            { label: 'HTML', value: 'هيكل الصفحة' },
+            { label: 'CSS', value: 'الشكل والتصميم' },
+            { label: 'JavaScript', value: 'صفحات تفاعلية' },
+            { label: 'Python', value: 'البرمجة والأتمتة' },
+        ],
+        softLabel: 'المهارات الشخصية',
+        softText: 'العرض والتقديم، وشرح الأفكار ببساطة، وسرعة التعلم.',
+        projectsLabel: 'المشاريع',
+        projects: [
+            { name: 'أول مشروع', detail: 'قريباً. هعرض هنا مشاريعي أول ما أخلصها.' },
+            { name: 'رحلة التعلم', detail: 'بتعلم HTML وCSS وJavaScript وPython خطوة خطوة.' },
+        ],
+        chatLabel: 'اسألني عن محمد',
+        chatTitle: 'مساعد صغير',
+        chatHello: 'أهلاً! اسأل عن محمد: المسار، المهارات، المشاريع، القنوات أو التواصل.',
+        chatPlaceholder: 'اكتب سؤالك',
+        chatSend: 'إرسال',
+        chatNote: 'بوت أسئلة بسيط. بيجاوب بس من اللي في الصفحة.',
+        pollLabel: 'استطلاع سريع',
+        pollTitle: 'مين بيتابع المحتوى بتاعي؟',
+        pollText: 'سؤال واحد مجهول عن الفئة العمرية. من غير أسماء ولا باسوردات.',
+        pollSoon: 'قريباً',
+        pollBtn: 'شارك في الاستطلاع',
+        contactLabel: 'ابعتلي إيميل',
+        soonLabel: 'قريباً',
+        soon: [
+            { name: 'قناة مغامرات', detail: 'قناة عن المغامرات في الهواء الطلق.' },
+            { name: 'براند شخصي على يوتيوب', detail: 'فيديوهات عن تعلمي ومشاريعي.' },
+            { name: 'تيك توك وإنستجرام', detail: 'مقاطع قصيرة بعد يوتيوب.' },
+        ],
+        noteTitle: 'لسه ما نزلتش',
+        note: 'القنوات لسه ما اتفتحتش. هتتضاف الروابط هنا أول ما تنزل.',
+        closing: 'آخر تحديث: السبت ٢٨ نوفمبر ٢٠٢٦.',
+        switchTo: 'English',
+    },
+};
+// Put your public email between the quotes to show a Contact section. Leave it empty to hide it.
+// Only add an email you are happy for everyone to see.
+const CONTACT_EMAIL = 'mmmanan84@gmail.com';
+// Paste your Google Form link between the quotes to turn on the survey button. Leave empty to show 'coming soon'.
+const FORM_URL = '';
+const contactTitle = { ar: 'تواصل معايا', en: 'Contact me' };
+const FAQ = [
+  { k: ['who','about','name','introduce','مين','اسم','نبذه','عرفني','تعريف'],
+    en: 'I am Mohamed, a student developer from Egypt on the engineering and computer science track.',
+    ar: 'أنا محمد، طالب مبرمج من مصر في مسار هندسة وعلوم الحاسب.' },
+  { k: ['track','grade','study','studies','school year','مسار','بكالوريا','بدرس','دراسه','اتعلم','تدرس'],
+    en: 'I am on the engineering and computer science track, 2nd year Bakaloria. I study programming, AI automation and prompt engineering.',
+    ar: 'أنا في مسار هندسة وعلوم الحاسب، تانية بكالوريا. وبدرس البرمجة وأتمتة الذكاء الاصطناعي وهندسة الأوامر.' },
+  { k: ['skill','skills','good at','soft','present','مهارات','مهاره','عرض','تقديم'],
+    en: 'Skills: programming, AI automation and prompt engineering. Soft skills: presentation, explaining ideas simply, and learning fast.',
+    ar: 'المهارات: البرمجة وأتمتة الذكاء الاصطناعي وهندسة الأوامر. والمهارات الشخصية: العرض والتقديم، وشرح الأفكار ببساطه، وسرعة التعلم.' },
+  { k: ['language','languages','code','coding','html','css','javascript','python','program','لغات','لغه','برمجه','كود','بايثون','جافا'],
+    en: 'I know HTML, CSS, JavaScript and Python.',
+    ar: 'بعرف HTML وCSS وJavaScript وPython.' },
+  { k: ['project','projects','built','portfolio','مشروع','مشاريع','عملت','شغل'],
+    en: 'Projects are coming soon. I will show them here as I finish them.',
+    ar: 'المشاريع قريباً. هعرضها هنا أول ما أخلصها.' },
+  { k: ['channel','youtube','tiktok','instagram','adventure','video','قناه','قنوات','يوتيوب','تيك','انستجرام','إنستجرام','مغامرات','فيديو'],
+    en: 'Coming soon: an adventure channel and a personal brand channel on YouTube, then TikTok and Instagram. Links will be added here when they launch.',
+    ar: 'قريباً: قناة مغامرات وقناة براند شخصي على يوتيوب، وبعدها تيك توك وإنستجرام. الروابط هتتضاف هنا أول ما تنزل.' },
+  { k: ['contact','email','mail','reach','message','تواصل','اتواصل','اكلمك','ايميل','إيميل','بريد','رساله','كلمني'],
+    en: 'You can email me at mmmanan84@gmail.com. The Contact card at the bottom of the page opens your mail app.',
+    ar: 'تقدر تبعتلي إيميل على mmmanan84@gmail.com. وكارت "تواصل معايا" تحت بيفتح تطبيق الإيميل.' },
+  { k: ['age','old','phone','number','address','live','where','school name','whatsapp','سن','عمر','رقم','تليفون','عنوان','فين','مدرسه','واتس','بيت','ساكن'],
+    en: 'I keep personal details like that private, so they are not on this page. The best way to reach me is by email.',
+    ar: 'التفاصيل الشخصية دي بخليها خاصة ومش موجودة في الصفحة. أحسن طريقة تتواصل بيا هي الإيميل.' },
+  { k: ['egypt','country','from','مصر','بلد'],
+    en: 'I am from Egypt.', ar: 'أنا من مصر.' },
+];
+const FAQ_FALLBACK = {
+  en: 'I can only answer from what is on this page: my track, skills, languages, projects, channels and contact. Try one of the questions above.',
+  ar: 'أقدر أجاوب بس من اللي موجود في الصفحة: المسار، المهارات، اللغات، المشاريع، القنوات والتواصل. جرّب واحد من الأسئلة اللي فوق.' };
+const FAQ_CHIPS = {
+  en: [['Who is Mohamed?', 'who'], ['What does he study?', 'study'], ['Which languages?', 'languages'], ['Projects?', 'projects'], ['Channels?', 'channels'], ['How to contact?', 'contact']],
+  ar: [['مين محمد؟', 'مين'], ['بيدرس إيه؟', 'بدرس'], ['بيعرف لغات إيه؟', 'لغات'], ['المشاريع؟', 'مشاريع'], ['القنوات؟', 'قنوات'], ['إزاي أتواصل؟', 'تواصل']],
+};
+const faqHit = (n, w) => { const x = faqNorm(w); const t = ' ' + n.replace(/[?!.,؟،]/g, ' '); return t.includes(' ' + x) || t.includes(' ال' + x); };
+const faqNorm = s => String(s).toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function faqAnswer(q, lang) {
+  const n = faqNorm(q);
+  let best = null, score = 0;
+  FAQ.forEach(e => { const sc = e.k.filter(w => faqHit(n, w)).length; if (sc > score) { score = sc; best = e; } });
+  // privacy questions always win if matched
+  const priv = FAQ[7]; if (priv.k.some(w => faqHit(n, w))) best = priv;
+  return best ? best[lang] : FAQ_FALLBACK[lang];
+}
+
+const chips = ['HTML', 'CSS', 'JavaScript', 'Python', 'AI automation', 'Prompt engineering'];
+let lang = 'ar';
+let chatLog = {};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function render() {
+  const t = copy[lang], other = lang === 'ar' ? 'en' : 'ar';
+  const hi = lang === 'ar' ? 'أهلاً، أنا' : "Hi, I'm";
+  const first = lang === 'ar' ? 'محمد' : 'Mohamed';
+  const full = lang === 'ar' ? 'محمد عبد المنعم رياض عنان' : 'Mohamed Abdelmonem Riyad Anan';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('app').innerHTML = `
+  <div class="pf-orb pf-orb1"></div><div class="pf-orb pf-orb2"></div>
+  <div class="pf-top"><button type="button" class="pf-lang" id="sw" lang="${other}">${t.switchTo}</button></div>
+  <section class="pf-hero pf-rise">
+    <div class="pf-hi">${hi}</div><h1 class="pf-name">${first}</h1>
+    <div class="pf-full">${full}</div><div class="pf-role">${esc(t.fact)}</div><div class="pf-track">${esc(t.track)}</div>
+    <p class="pf-intro">${esc(t.intro)}</p>
+    <div class="pf-devices" aria-hidden="true">
+      <div class="pf-laptop"><div class="pf-bar"><i></i><i></i><i></i></div>
+        <div class="pf-screen"><div class="pf-l1"></div><div class="pf-l2"></div><div class="pf-img"></div><div class="pf-cards"><b></b><b></b><b></b></div></div></div>
+      <div class="pf-phone"><div class="pf-p1"></div><div class="pf-p2"></div><div class="pf-p2"></div><div class="pf-p3"></div></div>
+      <div class="pf-code">&lt;/&gt;</div>
+    </div>
+  </section>
+  <div class="pf-chips pf-rise pf-d1">${chips.map((c,i)=>`<span class="pf-chip" style="animation-delay:${i*0.4}s" dir="ltr">${c}</span>`).join('')}</div>
+  <section class="pf-sec pf-rise pf-d2"><h2>${t.aboutLabel}</h2><p>${esc(t.about)}</p></section>
+  <section class="pf-sec pf-rise pf-d3"><h2>${t.skillsLabel}</h2><div class="pf-grid">${t.skills.map((s,i)=>`<div class="pf-card"><span class="pf-num">${i+1}</span><h3>${esc(s.name)}</h3><p>${esc(s.detail)}</p></div>`).join('')}</div></section>
+  <section class="pf-sec pf-rise pf-d3"><h2>${t.techLabel}</h2><div class="pf-grid pf-grid4">${t.tech.map(s=>`<div class="pf-card pf-tech"><h3 dir="ltr">${s.label}</h3><p>${esc(s.value)}</p></div>`).join('')}</div></section>
+  <section class="pf-sec pf-rise pf-d3"><h2>${t.projectsLabel}</h2><div class="pf-grid">${t.projects.map((s,i)=>`<div class="pf-card"><span class="pf-num">${i+1}</span><h3>${esc(s.name)}</h3><p>${esc(s.detail)}</p></div>`).join('')}</div></section>
+  <section class="pf-sec pf-rise pf-d3"><h2>${t.softLabel}</h2><p>${esc(t.softText)}</p></section>
+  <section class="pf-sec pf-rise pf-d3"><h2>${t.soonLabel}</h2><div class="pf-grid">${t.soon.map(s=>`<div class="pf-card pf-soon"><span class="pf-pulse"></span><h3>${esc(s.name)}</h3><p>${esc(s.detail)}</p></div>`).join('')}</div><p class="pf-note">${esc(t.note)}</p></section>
+  <section class="pf-sec pf-rise pf-d3"><h2>${t.chatLabel}</h2><div class="pf-chat"><div class="pf-chat-head"><span class="pf-dot"></span>${t.chatTitle}</div><div class="pf-log" id="log"><div class="pf-msg pf-bot">${t.chatHello}</div>${(chatLog[lang]||[]).map(m=>`<div class="pf-msg ${m.me?'pf-me':'pf-bot'}">${esc(m.text)}</div>`).join('')}</div><div class="pf-qchips">${FAQ_CHIPS[lang].map(([l,k])=>`<button type="button" class="pf-q" data-q="${k}">${l}</button>`).join('')}</div><div class="pf-form"><input class="pf-input" id="qin" placeholder="${t.chatPlaceholder}"><button type="button" class="pf-send" id="qsend">${t.chatSend}</button></div><p class="pf-chat-note">${t.chatNote}</p></div></section>
+  <section class="pf-sec pf-rise pf-d3"><h2>${t.pollLabel}</h2><div class="pf-poll"><span class="pf-badge">${FORM_URL ? t.pollLabel : t.pollSoon}</span><h3>${esc(t.pollTitle)}</h3><p>${esc(t.pollText)}</p>${FORM_URL ? `<a class="pf-btn" href="${esc(FORM_URL)}" target="_blank" rel="noopener noreferrer">${t.pollBtn}</a>` : `<span class="pf-btn" aria-disabled="true">${t.pollSoon}</span>`}</div></section>
+  ${CONTACT_EMAIL ? `<section class="pf-sec pf-rise pf-d3"><h2>${contactTitle[lang]}</h2><a class="pf-contact" href="mailto:${esc(CONTACT_EMAIL)}"><span class="pf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><span class="pf-ctext"><div class="pf-clabel">${t.contactLabel}</div><div class="pf-cmail">${esc(CONTACT_EMAIL)}</div></span></a></section>` : ''}
+  <div class="pf-foot">${esc(t.closing)}</div>`;
+  document.getElementById('sw').onclick = () => { lang = other; render(); };
+  const ask = text => { const v = text.trim(); if (!v) return; (chatLog[lang] = chatLog[lang] || []).push({ me: true, text: v }, { me: false, text: faqAnswer(v, lang) }); const y = window.scrollY; render(); window.scrollTo(0, y); const l = document.getElementById('log'); l.scrollTop = l.scrollHeight; };
+  document.querySelectorAll('.pf-q').forEach(b => b.onclick = () => ask(b.dataset.q));
+  document.getElementById('qsend').onclick = () => ask(document.getElementById('qin').value);
+  document.getElementById('qin').onkeydown = e => { if (e.key === 'Enter') ask(e.target.value); };
+}
+render();
+</script>
+</body>
+</html>
